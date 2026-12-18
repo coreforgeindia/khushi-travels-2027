@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
       }
     : {}),
   images: {
-    ...(isGithubPages ? { unoptimized: true } : {}),
+    ...(isGithubPages
+      ? {
+          loader: "custom",
+          loaderFile: "./src/lib/imageLoader.ts",
+        }
+      : {}),
     formats: ["image/avif", "image/webp"],
   },
 };

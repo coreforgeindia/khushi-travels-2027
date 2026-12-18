@@ -160,7 +160,7 @@ export function TreasuresOfKarnataka() {
               {BROCHURES.map((doc) => (
                 <a
                   key={doc.num}
-                  href={doc.href}
+                  href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${doc.href}`}
                   download
                   className="group relative flex min-h-[155px] flex-col justify-between rounded-2xl border border-[#E5D59A] bg-[#F8E7A6] p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#D4B456] hover:shadow-md"
                 >

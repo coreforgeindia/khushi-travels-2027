@@ -33,6 +33,7 @@ jobs:
       - name: Build static export for GitHub Pages
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/khushi-travels-2027"
           NEXT_PUBLIC_SITE_URL: "https://coreforgeindia.github.io/khushi-travels-2027"
         run: npm run build
 
