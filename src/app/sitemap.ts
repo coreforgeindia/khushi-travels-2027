@@ -11,6 +11,8 @@ import {
 } from "@/data/masterCatalogue";
 import { WEEKEND_PACKAGE_DESTINATIONS } from "@/data/weekendPackages";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://khushitravel.in";
