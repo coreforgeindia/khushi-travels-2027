@@ -1,29 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, HelpCircle } from "lucide-react";
+import { ensureTenFaqs } from "@/data/faqs200";
 import type { FaqItem } from "@/data/masterCatalogue";
 
 interface PageFAQProps {
   title?: string;
   subtitle?: string;
   items: FaqItem[];
+  category?: string;
 }
 
 export function PageFAQ({
   title = "Frequently Asked Questions",
   subtitle = "Clear answers on bookings, pricing, routes, and inclusions.",
   items,
+  category,
 }: PageFAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   if (!items || items.length === 0) return null;
 
+  const tenFaqs = ensureTenFaqs(items, category);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
+    mainEntity: tenFaqs.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -55,7 +61,7 @@ export function PageFAQ({
         </div>
 
         <div className="space-y-3">
-          {items.map((faq, idx) => {
+          {tenFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
@@ -94,6 +100,16 @@ export function PageFAQ({
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D0D5DD] bg-white px-5 py-2.5 text-xs font-semibold text-[#103B63] shadow-2xs transition-colors hover:border-[#1769AA] hover:text-[#1769AA] sm:text-sm"
+          >
+            <span>Browse All 200 Travel &amp; Rental FAQs</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

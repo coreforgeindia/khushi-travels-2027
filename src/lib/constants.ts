@@ -37,7 +37,6 @@ export const SITE_CONFIG = {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
   {
     label: "Packages",
     href: "/packages",
@@ -50,7 +49,7 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "Vehicle Rentals", href: "/fleet" },
-  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const SEARCH_OPTIONS = {

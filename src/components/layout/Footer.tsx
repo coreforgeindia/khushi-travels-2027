@@ -85,7 +85,11 @@ export function Footer() {
             <h2 className="text-base font-bold text-white">Quick Links</h2>
             <nav aria-label="Footer Quick Links" className="mt-4">
               <ul className="space-y-2.5">
-                {NAV_ITEMS.map((item) => (
+                {[
+                  ...NAV_ITEMS,
+                  { label: "2027 Travel Blogs", href: "/blog" },
+                  { label: "FAQ (200+ Answers)", href: "/faq" },
+                ].map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
