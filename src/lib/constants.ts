@@ -49,6 +49,7 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "Vehicle Rentals", href: "/fleet" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

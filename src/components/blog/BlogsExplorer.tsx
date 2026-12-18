@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { TRAVEL_BLOGS_2027, type BlogSeason } from "@/data/blogs2027";
 
 const SEASONS: ("All" | BlogSeason)[] = [
@@ -196,62 +196,38 @@ export function BlogsExplorer() {
         ) : null}
       </div>
 
-      {/* Blog Grid — compact 2-in-a-row on mobile, zero opacity-0 trap */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+      {/* Blog Grid — full-bleed overlay cards only (2-in-a-row mobile, 4-in-a-row desktop) */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {filtered.map((blog) => (
-          <article
+          <Link
             key={blog.slug}
-            className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#1769AA]/45 hover:shadow-lg sm:rounded-2xl"
+            href={`/blog/${blog.slug}`}
+            className="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-[#103B63] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl sm:aspect-[3/4] sm:rounded-2xl"
           >
-            <Link
-              href={`/blog/${blog.slug}`}
-              className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5F8FC]"
-            >
-              <Image
-                src={blog.image}
-                alt={blog.imageAlt}
-                fill
-                sizes="(max-width: 640px) 48vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute top-2 left-2 rounded-full bg-[#103B63]/90 px-2 py-0.5 text-[9px] font-semibold text-white backdrop-blur-xs sm:top-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px]">
-                {blog.season}
-              </span>
-              <span className="absolute right-2 bottom-2 hidden rounded-lg bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#103B63] sm:block">
-                {blog.readTime}
-              </span>
-            </Link>
-
-            <div className="flex flex-1 flex-col p-2.5 sm:p-5">
-              <div className="hidden items-center gap-2 text-xs font-semibold text-[#1769AA] sm:flex">
-                <Calendar className="h-3.5 w-3.5" />
-                <span>{blog.monthRange}</span>
-              </div>
-
-              <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#171717] group-hover:text-[#1769AA] sm:mt-2 sm:text-lg">
-                <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
+            <Image
+              src={blog.image}
+              alt={blog.imageAlt}
+              fill
+              sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+            />
+            <span className="absolute top-2 left-2 rounded-md bg-white/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-md sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
+              {blog.season}
+            </span>
+            <div className="absolute inset-x-0 bottom-0 p-2.5 text-white sm:p-4">
+              <h3 className="line-clamp-2 text-xs font-bold leading-snug group-hover:text-[#93C5FD] sm:text-base">
+                {blog.title}
               </h3>
-
-              <p className="mt-1.5 hidden line-clamp-2 text-xs leading-relaxed text-[#475467] sm:mt-2 sm:block sm:text-sm">
-                {blog.specialty}
+              <p className="mt-1 flex items-center justify-between text-[10px] text-white/80 sm:text-[11px]">
+                <span className="truncate">{blog.destination}</span>
+                <span className="shrink-0">{blog.readTime}</span>
               </p>
-
-              <div className="mt-auto flex items-center justify-between border-t border-[#E5E7EB] pt-2 mt-2 text-[10px] sm:pt-3.5 sm:mt-4 sm:text-xs">
-                <span className="inline-flex truncate items-center gap-1 font-medium text-[#667085]">
-                  <MapPin className="h-3 w-3 shrink-0 text-[#1769AA] sm:h-3.5 sm:w-3.5" />
-                  <span className="truncate">{blog.destination}</span>
-                </span>
-                <Link
-                  href={`/blog/${blog.slug}`}
-                  className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-[#1769AA] hover:text-[#103B63] sm:gap-1"
-                >
-                  <span className="hidden sm:inline">Read Guide</span>
-                  <span className="sm:hidden">Read</span>
-                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                </Link>
-              </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </div>
