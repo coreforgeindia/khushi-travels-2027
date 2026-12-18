@@ -241,6 +241,24 @@ export function ExploreIndiaMap() {
                   {activeState.description}
                 </p>
 
+                {/* Two Side-by-Side Rounded State Photos (matching Karnataka Map) */}
+                <div className="mt-5 grid grid-cols-2 gap-4">
+                  {activeState.images.map((img) => (
+                    <div
+                      key={img.src + img.alt}
+                      className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-sm"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        sizes="280px"
+                        className="object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </div>
+
                 <div className="mt-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#103B63]">
                     Top Tourism Places in {activeState.name}
