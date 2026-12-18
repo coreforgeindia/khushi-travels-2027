@@ -59,9 +59,13 @@ export function HeroSection() {
   };
 
   return (
-    <section id="top" aria-label="Hero" className="bg-white">
+    <section
+      id="top"
+      aria-label="Hero"
+      className="flex min-h-[calc(100svh-70px)] flex-col justify-between bg-white lg:min-h-[calc(100svh-80px)]"
+    >
       {/* Full-bleed Scenic Hero Banner */}
-      <div className="relative overflow-hidden bg-[#0A2E4D]">
+      <div className="relative flex flex-1 items-center overflow-hidden bg-[#0A2E4D]">
         <Image
           src="/images/hero-kashmir.jpg"
           alt="Scenic Himalayan peaks and Dal Lake shikara in Kashmir, India"
@@ -77,7 +81,7 @@ export function HeroSection() {
           className="absolute inset-0 bg-gradient-to-b from-[#072642]/90 via-[#0A3459]/75 to-[#072642]/85 lg:bg-gradient-to-r lg:from-[#072642]/92 lg:via-[#0B3960]/72 lg:to-[#072642]/45"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-6 pb-6 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column */}
             <div className="text-white lg:col-span-7">

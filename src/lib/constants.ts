@@ -333,7 +333,7 @@ export const TESTIMONIAL_PLACEHOLDERS: TestimonialItem[] = [
 ];
 
 export const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "#privacy-policy" },
-  { label: "Terms & Conditions", href: "#terms-and-conditions" },
-  { label: "Cancellation Policy", href: "#cancellation-policy" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Cancellation Policy", href: "/cancellation-policy" },
 ] as const;

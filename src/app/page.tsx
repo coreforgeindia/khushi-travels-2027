@@ -6,10 +6,8 @@ import { ExploreKarnatakaMap } from "@/components/homepage/ExploreKarnatakaMap";
 import { FeaturedTours } from "@/components/homepage/FeaturedTours";
 import { HeroSection } from "@/components/homepage/HeroSection";
 import { PromotionalCTA } from "@/components/homepage/PromotionalCTA";
-import { SearchConsole } from "@/components/homepage/SearchConsole";
 import { Testimonials } from "@/components/homepage/Testimonials";
 import { TravelGallery } from "@/components/homepage/TravelGallery";
-import { TreasuresOfKarnataka } from "@/components/homepage/TreasuresOfKarnataka";
 import { WeekendPackagesSection } from "@/components/homepage/WeekendPackagesSection";
 import { WhyChooseUs } from "@/components/homepage/WhyChooseUs";
 import { BackToTop } from "@/components/shared/BackToTop";
@@ -46,12 +44,10 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HeroSection />
-        <SearchConsole />
         <ExploreKarnatakaMap />
         <ExploreIndiaMap />
         <FeaturedTours />
         <DestinationsSection />
-        <TreasuresOfKarnataka />
         <WeekendPackagesSection />
         <WhyChooseUs />
         <TravelGallery />

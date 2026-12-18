@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ChevronRight,
   Clock,
   ExternalLink,
   Facebook,
@@ -21,77 +22,80 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="border-t border-[#E5E7EB] bg-[#103B63] text-white"
+      className="relative overflow-hidden bg-gradient-to-b from-[#072642] via-[#062038] to-[#041628] text-white"
     >
-      <div className="mx-auto max-w-[1520px] px-5 pt-16 pb-7 sm:px-8 sm:pt-16 sm:pb-8 lg:px-10 lg:pt-[72px] lg:pb-8 xl:px-12">
-        <div className="grid grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-[minmax(0,32fr)_minmax(0,23fr)_minmax(0,45fr)] lg:gap-x-12 xl:gap-x-16">
-          {/* Column 1: Brand */}
-          <div className="min-w-0">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-16">
+        {/* 4-Column Layout matching reference */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Col 1: Brand */}
+          <div className="lg:col-span-3 lg:border-r lg:border-white/10 lg:pr-6">
             <Link
               href="/"
               aria-label={`${SITE_CONFIG.brandName} Home`}
-              className="block w-fit rounded-lg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="block w-fit rounded-lg transition-opacity hover:opacity-90"
             >
               <Image
                 src={SITE_CONFIG.footerLogoPath}
                 alt={SITE_CONFIG.brandName}
                 width={835}
                 height={361}
-                className="block h-auto w-[130px] object-contain object-left sm:w-[140px] lg:w-[152px]"
+                className="block h-auto w-[136px] object-contain object-left sm:w-[148px]"
               />
             </Link>
 
-            <p className="mt-[18px] text-[18px] font-semibold leading-[1.3] text-white">
+            <p className="mt-4 text-base font-bold text-white">
               {SITE_CONFIG.brandName}
             </p>
-            <p className="mt-1 text-[13px] font-medium leading-[1.4] text-[#93C5FD]">
+            <p className="mt-0.5 text-xs font-medium text-[#93C5FD]">
               {SITE_CONFIG.brandAliases}
             </p>
-            <p className="mt-3.5 max-w-[40ch] text-[15px] font-normal leading-[1.65] text-white/85">
+            <p className="mt-3 text-xs leading-relaxed text-white/75 sm:text-sm">
               Domestic travel planning from Bengaluru across India — connecting
               families, couples, and groups with thoughtfully paced holiday,
               pilgrimage, and weekend packages.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex items-center gap-2.5">
               <a
                 href="#social-instagram"
-                aria-label="Instagram (Placeholder link)"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-white transition-colors hover:border-white/35 hover:bg-[#1769AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                aria-label="Instagram"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/90 transition-colors hover:border-[#1769AA] hover:bg-[#1769AA]"
               >
-                <Instagram className="h-[18px] w-[18px]" aria-hidden="true" />
+                <Instagram className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#social-facebook"
-                aria-label="Facebook (Placeholder link)"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-white transition-colors hover:border-white/35 hover:bg-[#1769AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                aria-label="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/90 transition-colors hover:border-[#1769AA] hover:bg-[#1769AA]"
               >
-                <Facebook className="h-[18px] w-[18px]" aria-hidden="true" />
+                <Facebook className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#social-youtube"
-                aria-label="YouTube (Placeholder link)"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/8 text-white transition-colors hover:border-white/35 hover:bg-[#1769AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                aria-label="YouTube"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/90 transition-colors hover:border-[#1769AA] hover:bg-[#1769AA]"
               >
-                <Youtube className="h-[18px] w-[18px]" aria-hidden="true" />
+                <Youtube className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="min-w-0">
-            <h2 className="mb-6 text-[16px] font-bold leading-[1.3] tracking-[0.01em] text-white">
-              Quick Links
-            </h2>
-            <nav aria-label="Footer Quick Links">
-              <ul className="space-y-3 sm:space-y-3.5">
+          {/* Col 2: Quick Links */}
+          <div className="lg:col-span-2 lg:border-r lg:border-white/10 lg:pr-6">
+            <h2 className="text-base font-bold text-white">Quick Links</h2>
+            <nav aria-label="Footer Quick Links" className="mt-4">
+              <ul className="space-y-2.5">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center rounded-sm py-1 text-[15px] font-normal leading-[1.5] text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex items-center gap-1.5 text-sm text-white/80 transition-colors hover:text-[#FACC15]"
                     >
-                      {item.label}
+                      <ChevronRight
+                        className="h-3.5 w-3.5 text-white/50"
+                        aria-hidden="true"
+                      />
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 ))}
@@ -99,93 +103,63 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Column 3: Contact & Office Address */}
-          <div className="min-w-0 md:col-span-2 lg:col-span-1">
-            <h2 className="mb-6 text-[16px] font-bold leading-[1.3] tracking-[0.01em] text-white">
+          {/* Col 3: Contact & Office Address */}
+          <div className="lg:col-span-3 lg:border-r lg:border-white/10 lg:pr-6">
+            <h2 className="text-base font-bold text-white">
               Contact &amp; Office Address
             </h2>
-            <ul className="space-y-4 text-[15px] font-normal leading-[1.6] text-white/85">
-              <li className="flex items-start gap-3">
+            <ul className="mt-4 space-y-3.5 text-xs leading-relaxed text-white/80 sm:text-sm">
+              <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#93C5FD]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]"
                   aria-hidden="true"
                 />
                 <a
                   href={SITE_CONFIG.googleMapsLocationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="leading-[1.65] text-white/85 transition-colors hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="hover:text-white hover:underline"
                 >
                   {SITE_CONFIG.address}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
+              <li className="flex items-start gap-2.5">
                 <Clock
-                  className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#93C5FD]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]"
                   aria-hidden="true"
                 />
                 <span>{SITE_CONFIG.operatingHours}</span>
               </li>
-              <li className="flex items-start gap-3">
+              <li className="flex items-center gap-2.5">
                 <Phone
-                  className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#93C5FD]"
+                  className="h-4 w-4 shrink-0 text-[#FACC15]"
                   aria-hidden="true"
                 />
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="font-medium text-white transition-colors hover:text-[#93C5FD] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="font-semibold text-white hover:text-[#FACC15]"
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
+              <li className="flex items-center gap-2.5">
                 <Mail
-                  className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#93C5FD]"
+                  className="h-4 w-4 shrink-0 text-[#FACC15]"
                   aria-hidden="true"
                 />
                 <a
                   href={SITE_CONFIG.emailHref}
-                  className="break-words font-medium text-white transition-colors hover:text-[#93C5FD] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="break-all font-medium text-white hover:text-[#FACC15]"
                 >
                   {SITE_CONFIG.email}
                 </a>
               </li>
             </ul>
+          </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={SITE_CONFIG.googleMapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#1769AA] bg-[#1769AA] px-4 py-2.5 text-[14px] font-semibold leading-none whitespace-nowrap text-white shadow-xs transition-colors hover:border-[#1E7BC4] hover:bg-[#1E7BC4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Get Directions</span>
-              </a>
-
-              <a
-                href={SITE_CONFIG.googleMapsLocationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:border-white/45 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Google Maps</span>
-              </a>
-
-              <a
-                href={getWhatsAppEnquiryUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/8 px-4 py-2.5 text-[14px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:border-[#1769AA] hover:bg-[#1769AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>WhatsApp Enquiry</span>
-              </a>
-            </div>
-
-            {/* Small & Cute Embedded Google Map */}
-            <div className="mt-5 max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white/5 shadow-lg">
+          {/* Col 4: Small Cute Google Map + Action Buttons */}
+          <div className="lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/5 shadow-lg">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5793278636365!2d77.5742035!3d13.0624275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f9fafc766a9%3A0x7e249a24a6f0778c!2sKhushi%20Tours%20And%20Travels!5e0!3m2!1sen!2sin!4v1796979285544!5m2!1sen!2sin"
                 title="Khushi Tours And Travels Location Map"
@@ -198,23 +172,54 @@ export function Footer() {
                 className="h-40 w-full sm:h-44"
               />
             </div>
+
+            <div className="mt-3.5 grid grid-cols-3 gap-2">
+              <a
+                href={SITE_CONFIG.googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#1769AA] px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#1E7BC4]"
+              >
+                <Navigation className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Get Directions</span>
+              </a>
+              <a
+                href={SITE_CONFIG.googleMapsLocationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/15"
+              >
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Google Maps</span>
+              </a>
+              <a
+                href={getWhatsAppEnquiryUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#25D366]/40 bg-[#25D366]/15 px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#25D366]/30"
+              >
+                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" />
+                <span className="truncate">WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-7 sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] leading-[1.5] text-white/75">
+        {/* Gold-Blue Accent Hairline & Legal Bottom Bar */}
+        <div className="mt-12 h-px w-full bg-gradient-to-r from-[#FACC15]/70 via-[#1769AA]/60 to-transparent" />
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:pr-16">
+          <p className="text-xs text-white/70">
             &copy; {currentYear} {SITE_CONFIG.brandName}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2.5 lg:pr-20">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
-                  className="inline-flex items-center rounded-sm py-1 text-[13px] leading-[1.5] text-white/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="text-xs text-white/75 underline-offset-4 hover:text-[#FACC15] hover:underline"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
