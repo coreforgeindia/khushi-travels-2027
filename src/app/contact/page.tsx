@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -36,7 +35,6 @@ export default function ContactPage() {
       <Header />
 
       <main className="flex-1">
-        <ContactHero />
         <ContactSection />
         <PageFAQ
           title="Contact & Booking FAQ"

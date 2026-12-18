@@ -1,29 +1,44 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
+  Car,
+  Check,
   CheckCircle2,
+  ChevronRight,
+  Home,
   Mail,
-  MapPin,
   MessageCircle,
+  Mountain,
   Phone,
+  Send,
   User,
+  Users,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { getWhatsAppEnquiryUrl } from "@/lib/utils";
 
+const ENQUIRY_TYPES = [
+  { id: "Vehicle Rental", label: "Vehicle Rental", icon: Car },
+  { id: "Tour Package", label: "Tour Package", icon: Mountain },
+  { id: "Group Travel", label: "Group Travel", icon: Users },
+] as const;
+
 interface ContactFormState {
+  enquiryType: string;
   name: string;
-  email: string;
-  phone: string;
-  destination: string;
+  contactMode: "Phone" | "Email";
+  countryCode: string;
+  contactValue: string;
 }
 
 const INITIAL_FORM: ContactFormState = {
+  enquiryType: "Vehicle Rental",
   name: "",
-  email: "",
-  phone: "",
-  destination: "",
+  contactMode: "Phone",
+  countryCode: "+91",
+  contactValue: "",
 };
 
 function ContactIllustration() {
@@ -257,143 +272,245 @@ export function ContactSection() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedName = form.name.trim();
-    const trimmedPhone = form.phone.trim();
-    const trimmedDestination = form.destination.trim();
+    const trimmedContact = form.contactValue.trim();
 
-    if (!trimmedName || !trimmedPhone || !trimmedDestination) {
+    if (!trimmedName || !trimmedContact) {
       setErrorMsg(
-        "Please enter your Name, Phone Number, and Destination to prepare your enquiry."
+        `Please enter your Name and ${form.contactMode === "Phone" ? "Phone Number" : "Email Address"} to send your enquiry.`
       );
       return;
     }
 
     setErrorMsg(null);
     setSubmittedData({
+      ...form,
       name: trimmedName,
-      email: form.email.trim(),
-      phone: trimmedPhone,
-      destination: trimmedDestination,
+      contactValue: trimmedContact,
     });
   };
 
   const whatsappPreparedUrl = submittedData
     ? getWhatsAppEnquiryUrl(
-        `Hello ${SITE_CONFIG.brandName}, my name is ${submittedData.name}. Phone: ${submittedData.phone}${
-          submittedData.email ? `, Email: ${submittedData.email}` : ""
-        }. Destination enquiry: ${submittedData.destination}.`
+        `Hello ${SITE_CONFIG.brandName}, Enquiry Type: ${submittedData.enquiryType}. Name: ${submittedData.name}. ${submittedData.contactMode}: ${
+          submittedData.contactMode === "Phone"
+            ? `${submittedData.countryCode} ${submittedData.contactValue}`
+            : submittedData.contactValue
+        }.`
       )
     : getWhatsAppEnquiryUrl();
 
   return (
     <section
       aria-label="Contact enquiry form"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-white to-[#EEF5FC] pt-6 pb-20 sm:pt-10 sm:pb-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb matching reference */}
+        <nav aria-label="Breadcrumb" className="mb-4">
+          <ol className="flex items-center gap-1.5 text-xs font-medium text-[#475467] sm:text-sm">
+            <li>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 hover:text-[#1769AA]"
+              >
+                <Home className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+            </li>
+            <li className="font-semibold text-[#103B63]">Contact Us</li>
+          </ol>
+        </nav>
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Form Column */}
           <div className="lg:col-span-6">
-            <h2 className="text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl">
-              Contact <span className="text-[#1769AA]">Us Now</span>
-            </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#667085] sm:text-base">
-              Get in touch with us for seamless travel assistance, inquiries,
-              and support. Your next adventure starts here!
+            <h1 className="font-serif text-3xl font-bold tracking-tight text-[#0A2E4D] sm:text-4xl lg:text-[2.65rem]">
+              Send a Quick <span className="text-[#FACC15]">Enquiry</span>
+            </h1>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#475467] sm:text-base">
+              Tell us what you&apos;re looking for and we&apos;ll get back to
+              you shortly.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-              {/* Name */}
-              <div className="relative">
-                <label htmlFor="contact-name" className="sr-only">
-                  Enter Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  value={form.name}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, name: e.target.value }))
-                  }
-                  placeholder="Enter Name"
-                  autoComplete="name"
-                  className="min-h-[48px] w-full rounded-xl border border-[#E5E7EB] bg-white py-3 pr-11 pl-4 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
-                />
-                <User
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#667085]"
-                  aria-hidden="true"
-                />
+            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              {/* Enquiry Type * */}
+              <div>
+                <p className="text-xs font-bold text-[#171717] sm:text-sm">
+                  Enquiry Type <span className="text-rose-500">*</span>
+                </p>
+                <div className="mt-2 grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {ENQUIRY_TYPES.map((item) => {
+                    const Icon = item.icon;
+                    const active = form.enquiryType === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() =>
+                          setForm((prev) => ({ ...prev, enquiryType: item.id }))
+                        }
+                        className={`relative flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3.5 text-center transition-all ${
+                          active
+                            ? "border-[#1769AA] bg-[#EEF5FC] text-[#103B63] shadow-2xs"
+                            : "border-[#E5E7EB] bg-white text-[#344054] hover:border-[#1769AA]/40"
+                        }`}
+                      >
+                        {active ? (
+                          <span className="absolute -top-2 -right-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1769AA] text-white shadow-xs">
+                            <Check className="h-3 w-3" />
+                          </span>
+                        ) : null}
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                        <span className="text-[11px] font-semibold sm:text-xs">
+                          {item.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Email */}
-              <div className="relative">
-                <label htmlFor="contact-email" className="sr-only">
-                  Enter Email ID
+              {/* Name * */}
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-bold text-[#171717] sm:text-sm"
+                >
+                  Name <span className="text-rose-500">*</span>
                 </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, email: e.target.value }))
-                  }
-                  placeholder="Enter Email ID"
-                  autoComplete="email"
-                  className="min-h-[48px] w-full rounded-xl border border-[#E5E7EB] bg-white py-3 pr-11 pl-4 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
-                />
-                <Mail
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#667085]"
-                  aria-hidden="true"
-                />
+                <div className="relative mt-2">
+                  <User
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#667085]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    value={form.name}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    className="min-h-[48px] w-full rounded-xl border border-[#D0D5DD] bg-white py-3 pr-4 pl-10 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
+                  />
+                </div>
               </div>
 
-              {/* Phone */}
-              <div className="relative">
-                <label htmlFor="contact-phone" className="sr-only">
-                  Enter Phone No
-                </label>
-                <input
-                  id="contact-phone"
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, phone: e.target.value }))
-                  }
-                  placeholder="Enter Phone No"
-                  autoComplete="tel"
-                  className="min-h-[48px] w-full rounded-xl border border-[#E5E7EB] bg-white py-3 pr-11 pl-4 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
-                />
-                <Phone
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#667085]"
-                  aria-hidden="true"
-                />
-              </div>
+              {/* Contact * (Phone / Email radio toggle) */}
+              <div>
+                <p className="text-xs font-bold text-[#171717] sm:text-sm">
+                  Contact <span className="text-rose-500">*</span>
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({ ...prev, contactMode: "Phone" }))
+                    }
+                    className={`flex min-h-[44px] items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium transition-colors ${
+                      form.contactMode === "Phone"
+                        ? "border-[#1769AA] bg-[#F8FAFC] text-[#103B63]"
+                        : "border-[#E5E7EB] bg-white text-[#475467]"
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex h-4 w-4 items-center justify-center rounded-full border ${
+                        form.contactMode === "Phone"
+                          ? "border-[#1769AA]"
+                          : "border-[#94A3B8]"
+                      }`}
+                    >
+                      {form.contactMode === "Phone" ? (
+                        <span className="h-2 w-2 rounded-full bg-[#1769AA]" />
+                      ) : null}
+                    </span>
+                    <Phone className="h-4 w-4 text-[#1769AA]" />
+                    <span>Phone</span>
+                  </button>
 
-              {/* Destination */}
-              <div className="relative">
-                <label htmlFor="contact-destination" className="sr-only">
-                  Enter Destination
-                </label>
-                <input
-                  id="contact-destination"
-                  name="destination"
-                  type="text"
-                  value={form.destination}
-                  onChange={(e) =>
-                    setForm((prev) => ({
-                      ...prev,
-                      destination: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter Destination"
-                  className="min-h-[48px] w-full rounded-xl border border-[#E5E7EB] bg-white py-3 pr-11 pl-4 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
-                />
-                <MapPin
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#667085]"
-                  aria-hidden="true"
-                />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({ ...prev, contactMode: "Email" }))
+                    }
+                    className={`flex min-h-[44px] items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium transition-colors ${
+                      form.contactMode === "Email"
+                        ? "border-[#1769AA] bg-[#F8FAFC] text-[#103B63]"
+                        : "border-[#E5E7EB] bg-white text-[#475467]"
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex h-4 w-4 items-center justify-center rounded-full border ${
+                        form.contactMode === "Email"
+                          ? "border-[#1769AA]"
+                          : "border-[#94A3B8]"
+                      }`}
+                    >
+                      {form.contactMode === "Email" ? (
+                        <span className="h-2 w-2 rounded-full bg-[#1769AA]" />
+                      ) : null}
+                    </span>
+                    <Mail className="h-4 w-4 text-[#475467]" />
+                    <span>Email</span>
+                  </button>
+                </div>
+
+                {form.contactMode === "Phone" ? (
+                  <div className="mt-2.5 flex gap-2">
+                    <select
+                      aria-label="Country code"
+                      value={form.countryCode}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          countryCode: e.target.value,
+                        }))
+                      }
+                      className="min-h-[48px] rounded-xl border border-[#D0D5DD] bg-white px-3 text-sm font-semibold text-[#171717] focus:border-[#1769AA] focus:outline-none"
+                    >
+                      <option value="+91">+91</option>
+                      <option value="+1">+1</option>
+                      <option value="+44">+44</option>
+                      <option value="+971">+971</option>
+                    </select>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      value={form.contactValue}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          contactValue: e.target.value,
+                        }))
+                      }
+                      placeholder="Enter your phone number"
+                      autoComplete="tel"
+                      className="min-h-[48px] flex-1 rounded-xl border border-[#D0D5DD] bg-white px-4 py-3 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
+                    />
+                  </div>
+                ) : (
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    value={form.contactValue}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        contactValue: e.target.value,
+                      }))
+                    }
+                    placeholder="Enter your email address"
+                    autoComplete="email"
+                    className="mt-2.5 min-h-[48px] w-full rounded-xl border border-[#D0D5DD] bg-white px-4 py-3 text-sm text-[#171717] placeholder:text-[#667085] transition-colors focus:border-[#1769AA] focus:outline-none"
+                  />
+                )}
               </div>
 
               {errorMsg ? (
@@ -407,9 +524,10 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#1769AA] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#103B63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1769AA]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B4F9E] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#103B63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1769AA]"
               >
-                Submit Now
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Send Enquiry</span>
               </button>
             </form>
 
@@ -426,7 +544,7 @@ export function ContactSection() {
                   />
                   <div className="text-xs text-[#171717] sm:text-sm">
                     <p className="font-semibold text-[#103B63]">
-                      Enquiry ready for {submittedData.destination}
+                      Enquiry ready for {submittedData.enquiryType}
                     </p>
                     <p className="mt-1 text-xs text-[#667085]">
                       Click below to send your prefilled message to our team on
@@ -455,8 +573,8 @@ export function ContactSection() {
               </div>
             ) : null}
 
-            {/* Phone & Email Row (matching reference layout) */}
-            <div className="mt-8 grid grid-cols-1 gap-5 border-t border-[#E5E7EB] pt-6 sm:grid-cols-2">
+            {/* Phone & Email Row */}
+            <div className="mt-7 grid grid-cols-1 gap-5 border-t border-[#E5E7EB] pt-5 sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <Phone
                   className="mt-1 h-5 w-5 shrink-0 text-[#171717]"
@@ -491,11 +609,34 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Blue Isometric Illustration Column */}
+          {/* Right Existing Isometric Illustration Column (retained!) */}
           <div className="lg:col-span-6">
             <ContactIllustration />
           </div>
         </div>
+      </div>
+
+      {/* Subtle Mountain Silhouette Horizon at bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden select-none"
+      >
+        <svg
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="h-12 w-full sm:h-16"
+        >
+          <path
+            d="M0,80 L0,46 L160,22 L330,50 L520,16 L710,48 L920,18 L1120,44 L1290,20 L1440,40 L1440,80 Z"
+            fill="#DCEAF7"
+            opacity="0.7"
+          />
+          <path
+            d="M0,80 L0,60 C240,36 460,68 740,44 C980,24 1220,62 1440,42 L1440,80 Z"
+            fill="#C7DDF2"
+            opacity="0.8"
+          />
+        </svg>
       </div>
     </section>
   );
