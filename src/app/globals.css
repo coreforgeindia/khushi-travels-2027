@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-primary: #1769aa;
+  --color-brand-deep: #103b63;
+  --color-brand-ink: #171717;
+  --color-brand-white: #ffffff;
+  --color-brand-surface: #f5f8fc;
+  --color-brand-muted: #667085;
+  --color-brand-border: #e5e7eb;
+
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #171717;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Ensure anchored sections clear the sticky header cleanly */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

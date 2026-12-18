@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#103B63" />
+      <stop offset="100%" stop-color="#1769AA" />
+    </linearGradient>
+    <linearGradient id="accent" x1="34" y1="10" x2="54" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <!-- Subtle flight arc -->
+  <path
+    d="M14 48C26 42 36 31 46 18"
+    stroke="#93C5FD"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-dasharray="3 4"
+    opacity="0.7"
+  />
+  <!-- Bold K letterform -->
+  <path
+    d="M17 16H24.5V30.5L38 16H47L32.5 31.5L47.5 48H38.5L24.5 32.5V48H17V16Z"
+    fill="#FFFFFF"
+  />
+  <!-- Sleek airplane silhouette taking off top-right -->
+  <path
+    d="M53.8 11.2C54.4 11.8 54.2 13 53.3 14.1L48.7 19.6L50.8 27.2L48.6 29.4L44.8 22.8L40.4 26.5L41.1 29.8L39.4 31.4L37.1 27.6L33.3 25.3L34.9 23.6L38.2 24.3L41.9 19.9L35.3 16.1L37.5 13.9L45.1 16L50.6 11.4C51.7 10.5 53.1 10.5 53.8 11.2Z"
+    fill="url(#accent)"
+  />
+</svg>
